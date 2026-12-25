@@ -11,7 +11,7 @@
   /* Ink */
   --ink-primary: #EDEBE5;
   --ink-secondary: #9898A4;
-  --ink-muted: #5C5C68;
+  --ink-muted: #82828E;
   --ink-paper: #18181F;
   --ink-paper-secondary: #484855;
 
@@ -91,6 +91,8 @@
   --content-w: 720px;
   --wide-w: 960px;
   --max-w: 1440px;
+
+  color-scheme: dark;
 }
 
 /* Light theme */
@@ -102,7 +104,18 @@
   --bg-overlay: rgba(244,240,230,0.88);
   --ink-primary: #18181F;
   --ink-secondary: #484855;
-  --ink-muted: #888898;
+  --ink-muted: #6A6A78;
+  /* Accents darkened for text contrast on paper */
+  --amber: #9A6400;
+  --amber-dim: rgba(154,100,0,0.10);
+  --green: #0B7A45;
+  --green-dim: rgba(11,122,69,0.10);
+  --red: #C2183B;
+  --red-dim: rgba(194,24,59,0.10);
+  --blue: #1F6FB5;
+  --blue-dim: rgba(31,111,181,0.10);
+  --rule-amber: rgba(154,100,0,0.4);
+  color-scheme: light;
   --rule: #D5CEBD;
   --rule-mid: #C8C0AE;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);

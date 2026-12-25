@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="三个真实案例复盘：英伟达AI长牛、META 2022单日大跌、硅谷银行48小时崩溃——用真实市场故事检验本课程所有知识。">
   <meta name="base-url" content="../">
-  <title>第 10 章：三个真实案例复盘 · 读懂美股</title>  <meta property="og:title" content="第 10 章：三个真实案例复盘 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch10-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 10 章：三个真实案例复盘 · 读懂美股</title>  <meta property="og:title" content="第 10 章：三个真实案例复盘 · 读懂美股">  <meta property="og:description" content="三个真实案例复盘：英伟达AI长牛、META 2022单日大跌、硅谷银行48小时崩溃——用真实市场故事检验本课程所有知识。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch10-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/10-case-studies.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/10-case-studies.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch10-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <div class="reading-progress"></div>
 
@@ -52,6 +62,7 @@
 
   <!-- Sidebar -->
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -68,11 +79,11 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
 
     <!-- Hero -->
     <div class="chapter-hero">
-      <img src="../assets/images/ch10-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch10-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 10 · Real Case Studies</span>
@@ -133,7 +144,7 @@
           <div class="stat-value" style="font-size: var(--ts-sm); font-family: var(--font-sans); color: var(--ink-secondary);">高利率压缩科技股估值，高 PE 的成长股首当其冲。</div>
         </div>
         <div class="stat-item">
-          <div class="stat-label">2022 年全年跌幅</div>
+          <div class="stat-label">高点到低点最大回撤（2021.11–2022.10）</div>
           <div class="stat-value"><span class="data-down">−66%</span></div>
         </div>
       </div>
@@ -149,27 +160,27 @@
       <p>2023 年 5 月的财报彻底炸裂了市场的想象力：</p>
 
       <div class="data-card">
-        <div class="data-card-label">NVDA Q2 2023 财报指引（2023年5月发布）</div>
+        <div class="data-card-label">NVDA FY2024 Q1 财报的 Q2 指引（2023年5月发布）</div>
         <div class="data-card-value">下季度营收指引 $11B，华尔街预期 $7.2B</div>
-        <div class="data-card-sub">超预期 53%——这是近二十年来大型科技公司中最大幅度的营收指引上调之一。数据中心收入单季度同比增长 171%，其中 AI 服务器需求是核心驱动力。财报当日股价盘后涨超 24%。</div>
+        <div class="data-card-sub">超预期 53%——这是近二十年来大型科技公司中最大幅度的营收指引上调之一。当季数据中心收入 $42.8 亿创历史新高（同比 +14%），而到下一季这一数字同比暴增 171%，AI 服务器需求是核心驱动力。财报当日股价盘后涨超 24%。</div>
       </div>
 
       <p>随后发生的一切，成为了市场历史：</p>
 
       <table class="glossary-table">
         <thead>
-          <tr><th>时间节点</th><th>NVDA 收盘价（复权）</th><th>关键事件</th></tr>
+          <tr><th>时间节点</th><th>NVDA 收盘价（2024 年拆股前口径）</th><th>关键事件</th></tr>
         </thead>
         <tbody>
-          <tr><td>2023年1月初</td><td><span class="data-num">$~108</span></td><td>年初，AI 热潮开始酝酿</td></tr>
+          <tr><td>2023年1月初</td><td><span class="data-num">$~143</span></td><td>年初，AI 热潮开始酝酿</td></tr>
           <tr><td>2023年5月25日</td><td><span class="data-up">$~379</span></td><td>Q2 财报指引炸裂，单日暴涨 24%</td></tr>
           <tr><td>2023年底</td><td><span class="data-up">$~495</span></td><td>H100 芯片供不应求，各大云厂商争抢</td></tr>
-          <tr><td>2024年1月</td><td><span class="data-up">$~613</span></td><td>市值突破 $1.2 万亿，超越亚马逊</td></tr>
+          <tr><td>2024年1月</td><td><span class="data-up">$~613</span></td><td>市值约 $1.5 万亿；2 月中旬先后超越亚马逊和 Alphabet</td></tr>
           <tr><td>2024年6月</td><td><span class="data-up">$~1,208</span>（拆股前）</td><td>短暂成为全球市值第一</td></tr>
         </tbody>
       </table>
 
-      <p>从 2023 年初到 2024 年中，NVDA 的股价涨幅超过 <span class="data-up">10×</span>。</p>
+      <p>从 2023 年初到 2024 年中，NVDA 的股价涨幅超过 <span class="data-up">8×</span>。</p>
 
       <h3>可以提前发现的信号</h3>
 
@@ -188,7 +199,7 @@
 
       <!-- ── Section 3 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch10-inline-1.png" alt="NVDA 2020–2024 AI 长牛上升曲线" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch10-inline-1.png" alt="NVDA 2020–2024 AI 长牛上升曲线" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>NVDA 2020–2024 AI 长牛上升曲线</figcaption>
       </figure>
 
@@ -216,7 +227,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-label">原因三：元宇宙烧钱无底洞</div>
-          <div class="stat-value" style="font-size: var(--ts-sm); font-family: var(--font-sans); color: var(--ink-secondary);">Reality Labs（元宇宙部门）2021 年亏损超过 $100 亿，祖克伯格宣布将继续大规模投入，并不设时间表。市场对于"核心业务恶化 + 高昂的新赌注"组合极为恐慌。</div>
+          <div class="stat-value" style="font-size: var(--ts-sm); font-family: var(--font-sans); color: var(--ink-secondary);">Reality Labs（元宇宙部门）2021 年亏损超过 $100 亿，扎克伯格宣布将继续大规模投入，并不设时间表。市场对于"核心业务恶化 + 高昂的新赌注"组合极为恐慌。</div>
         </div>
       </div>
 
@@ -235,7 +246,7 @@
 
       <h3>2022 年全年惨状</h3>
 
-      <p>那次财报只是 2022 年 META 噩梦的开始。全年股价跌幅 <span class="data-down">64%</span>，从最高约 $383 跌到年底约 $88。</p>
+      <p>那次财报只是 2022 年 META 噩梦的开始。全年股价跌幅 <span class="data-down">64%</span>，从 2021 年 9 月的高点约 $383，最低跌到 2022 年 11 月初的约 $88，年底收于约 $120。</p>
 
       <p>从技术分析的角度看，一个关键信号早在暴跌前数周就出现了：</p>
 
@@ -252,11 +263,11 @@
 
       <h3>故事的后半段：复苏与验证</h3>
 
-      <p>2022 年底，祖克伯格宣布 Meta 进入"效率之年（Year of Efficiency）"，大规模裁员、砍掉亏损项目、重新聚焦核心广告业务。Reality Labs 亏损依然巨大，但核心业务的重整带来了盈利的快速改善。</p>
+      <p>2022 年 11 月，Meta 启动首轮约 1.1 万人的大规模裁员；2023 年 2 月，扎克伯格宣布 2023 年是"效率之年（Year of Efficiency）"，继续裁员、砍掉亏损项目、重新聚焦核心广告业务。Reality Labs 亏损依然巨大，但核心业务的重整带来了盈利的快速改善。</p>
 
       <p>更重要的是：广告业务在 AI 精准推荐算法的帮助下出现了结构性改善——即使 ATT 限制了数据，Meta 的 AI 模型通过内部数据学习依然维持了较高的广告效果。</p>
 
-      <p>从 2022 年底的低点到 2024 年，META 的股价从约 <span class="data-num">$88</span> 涨到约 <span class="data-up">$530</span>，涨幅超过 <span class="data-up">500%</span>。</p>
+      <p>从 2022 年 11 月的低点到 2024 年，META 的股价从约 <span class="data-num">$88</span> 涨到约 <span class="data-up">$530</span>，涨幅超过 <span class="data-up">500%</span>。</p>
 
       <div class="data-card">
         <div class="data-card-label">META 案例的双重教训</div>
@@ -266,7 +277,7 @@
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch10-inline-2.png" alt="META 2022 单日 -26% 断崖" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch10-inline-2.png" alt="META 2022 单日 -26% 断崖" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>META 2022 单日 -26% 断崖</figcaption>
       </figure>
 
@@ -300,22 +311,22 @@
           <tr>
             <td>3月8日（周三）</td>
             <td>SVB 宣布出售价值 $210 亿的债券，亏损 $18 亿；同时宣布需要募集 $22.5 亿新股</td>
-            <td>股价当日暴跌 <span class="data-down">60%</span>，VC 社区开始警觉</td>
+            <td>公告于收盘后发布，盘后股价下跌，VC 社区开始警觉</td>
           </tr>
           <tr>
             <td>3月9日（周四）</td>
             <td>Peter Thiel 旗下基金建议所有被投公司立刻从 SVB 提款；消息在 Twitter/Slack 迅速扩散；单日存款提款申请达 <span class="data-down">$420 亿</span></td>
-            <td>股价再跌 <span class="data-down">60%</span>（盘中），银行无法处理大量提款申请</td>
+            <td>股价单日暴跌约 <span class="data-down">60%</span>，次日盘前再跌超 60% 后停牌；银行无法处理大量提款申请</td>
           </tr>
           <tr>
             <td>3月10日（周五）</td>
             <td>加州监管机构关闭 SVB，FDIC 接管，暂停股票交易</td>
-            <td>KRE（区域银行 ETF）单日跌 <span class="data-down">12%</span>；恐慌蔓延至 First Republic Bank 等</td>
+            <td>KRE（区域银行 ETF）当日跌约 <span class="data-down">4%</span>；恐慌蔓延至 First Republic Bank 等</td>
           </tr>
           <tr>
             <td>3月12日（周日）</td>
             <td>美联储、FDIC、财政部联合宣布保护所有存款（包括 25 万以上部分）</td>
-            <td>周一银行股企稳，系统性危机被阻断</td>
+            <td>存款挤兑得到遏制，但周一区域银行股继续暴跌（KRE 单日跌约 12%，First Republic 跌超 60%），此后数周仍剧烈波动</td>
           </tr>
         </tbody>
       </table>
@@ -343,7 +354,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch10-inline-3.png" alt="SVB 48 小时崩溃" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch10-inline-3.png" alt="SVB 48 小时崩溃" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>SVB 48 小时崩溃</figcaption>
       </figure>
 
@@ -436,7 +447,7 @@
         <div class="quiz-questions">
 
           <div class="quiz-question" data-correct="1" data-explain="英伟达 2023–2024 年暴涨的核心驱动力是 AI 训练对 GPU 算力的爆炸性需求，而英伟达的 CUDA 生态形成了极高的技术护城河，使其成为唯一能大规模供应 AI 训练芯片的公司。这是基本面需求的结构性改变，而非短期炒作。">
-            <p class="quiz-q-text">英伟达（NVDA）在 2023–2024 年股价上涨超过 10 倍的核心驱动力是什么？</p>
+            <p class="quiz-q-text">英伟达（NVDA）在 2023–2024 年股价上涨约 8 倍的核心驱动力是什么？</p>
             <div class="quiz-options">
               <div class="quiz-option"><span class="quiz-option-letter">A</span>游戏显卡销量大幅超预期，消费级市场需求爆发</div>
               <div class="quiz-option"><span class="quiz-option-letter">B</span>AI 大模型训练对 GPU 算力的爆炸性需求，加上 CUDA 生态护城河</div>
@@ -449,7 +460,7 @@
           <div class="quiz-question" data-correct="1" data-explain="META 2022 年 2 月 3 日单日暴跌 26.4% 的原因是三重负面因素同时爆发：苹果 ATT 打击广告收入（约 $100 亿/年）、Facebook 历史上首次出现日活用户环比下降、元宇宙部门 Reality Labs 全年亏损超过 $100 亿且无明确盈利时间表。三重利空叠加导致了历史级别的单日崩盘。">
             <p class="quiz-q-text">META（Meta Platforms）在 2022 年 2 月 3 日单日暴跌的主要原因是什么？</p>
             <div class="quiz-options">
-              <div class="quiz-option"><span class="quiz-option-letter">A</span>CEO 祖克伯格卖出大量个人持股，引发市场恐慌</div>
+              <div class="quiz-option"><span class="quiz-option-letter">A</span>CEO 扎克伯格卖出大量个人持股，引发市场恐慌</div>
               <div class="quiz-option"><span class="quiz-option-letter">B</span>苹果 ATT 打击广告收入 + Facebook 日活首次下降 + 元宇宙巨额亏损三重利空叠加</div>
               <div class="quiz-option"><span class="quiz-option-letter">C</span>美国监管机构宣布对 Meta 展开反垄断调查</div>
               <div class="quiz-option"><span class="quiz-option-letter">D</span>TikTok 宣布推出直接竞争的广告平台，分流广告预算</div>
@@ -508,6 +519,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -516,5 +528,6 @@
 <script src="../assets/js/quiz.js"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

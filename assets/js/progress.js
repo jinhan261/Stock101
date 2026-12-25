@@ -13,7 +13,7 @@
   }
 
   function saveProgress(data) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* private mode */ }
   }
 
   function getChapterIdFromUrl() {
@@ -51,13 +51,18 @@
     return m ? m[1] : null;
   }
 
-  // Update sidebar progress dots — current chapter green, all others amber
+  // Update sidebar progress dots from stored progress:
+  // read → green, started → amber, untouched → neutral
   function updateSidebarDots() {
+    const data = loadProgress();
     document.querySelectorAll('.sidebar-chapter-list li a').forEach(a => {
       const dot = a.querySelector('.sidebar-progress-dot');
       if (!dot) return;
       dot.classList.remove('done', 'partial');
-      dot.classList.add(a.classList.contains('active') ? 'done' : 'partial');
+      const cid = extractChapterId(a.getAttribute('href') || '');
+      const prog = (cid && data[cid]) || {};
+      if (prog.read) dot.classList.add('done');
+      else if (prog.started) dot.classList.add('partial');
     });
   }
 

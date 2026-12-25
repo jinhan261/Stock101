@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股第四章：财报三表拆解——利润表、资产负债表、现金流量表全解析，自由现金流 FCF、ROE、ROIC 等核心比率，用资金流向动画理解三表联动。">
   <meta name="base-url" content="../">
-  <title>第 04 章：财报三表拆解 · 读懂美股</title>  <meta property="og:title" content="第 04 章：财报三表拆解 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch04-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 04 章：财报三表拆解 · 读懂美股</title>  <meta property="og:title" content="第 04 章：财报三表拆解 · 读懂美股">  <meta property="og:description" content="美股第四章：财报三表拆解——利润表、资产负债表、现金流量表全解析，自由现金流 FCF、ROE、ROIC 等核心比率，用资金流向动画理解三表联动。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch04-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/04-financials.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/04-financials.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch04-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <div class="reading-progress"></div>
 
@@ -52,6 +62,7 @@
 
   <!-- Sidebar -->
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -68,11 +79,11 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
 
     <!-- Hero -->
     <div class="chapter-hero">
-      <img src="../assets/images/ch04-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch04-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 04 · Financial Statements</span>
@@ -179,7 +190,7 @@
 
       <!-- ── Section 3 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch04-inline-1.png" alt="利润表瀑布：营收如何流向净利润" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch04-inline-1.png" alt="利润表瀑布：营收如何流向净利润" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>利润表瀑布：营收如何流向净利润</figcaption>
       </figure>
 
@@ -226,7 +237,7 @@
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch04-inline-2.png" alt="资产负债表 T 字账户" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch04-inline-2.png" alt="资产负债表 T 字账户" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>资产负债表 T 字账户</figcaption>
       </figure>
 
@@ -270,7 +281,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch04-inline-3.png" alt="现金流三路径：经营、投资、融资" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch04-inline-3.png" alt="现金流三路径：经营、投资、融资" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>现金流三路径：经营、投资、融资</figcaption>
       </figure>
 
@@ -286,7 +297,7 @@
 
       <p>以 TechCo 为例：经营性现金流 $220M，资本支出 $40M，则 FCF = $180M。注意这和净利润 $182M 非常接近——这通常是一个好信号，说明利润质量高，没有大量「纸面利润」。</p>
 
-      <p>对比一家「利润不错但 FCF 很差」的公司：净利润 $200M，但为了维持业务，每年需要投入 $300M 资本支出（比如电信公司铺设网络、航空公司更新机队），FCF = −$100M。这家公司账面盈利，却需要不断举债或融资才能维持运营——投资者需要对这类「资本密集型」行业保持额外谨慎。</p>
+      <p>对比一家「利润不错但 FCF 很差」的公司：净利润 $200M，经营性现金流也约 $200M，但为了维持业务，每年需要投入 $300M 资本支出（比如电信公司铺设网络、航空公司更新机队），FCF = −$100M。这家公司账面盈利，却需要不断举债或融资才能维持运营——投资者需要对这类「资本密集型」行业保持额外谨慎。</p>
 
       <div class="pull-quote">
         <p>会计利润是观点，现金流才是事实。公司可以活在亏损里，但不能活在没有现金里。</p>
@@ -474,6 +485,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -483,5 +495,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/cashflow-anim.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

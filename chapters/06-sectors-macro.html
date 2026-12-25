@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股板块轮动与宏观入门：GICS 11个板块、经济周期时钟、VIX恐慌指数、Sahm衰退法则、美联储FOMC与CPI——读懂宏观大局才能顺势而为。">
   <meta name="base-url" content="../">
-  <title>第 06 章：板块轮动与宏观 · 读懂美股</title>  <meta property="og:title" content="第 06 章：板块轮动与宏观 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch06-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 06 章：板块轮动与宏观 · 读懂美股</title>  <meta property="og:title" content="第 06 章：板块轮动与宏观 · 读懂美股">  <meta property="og:description" content="美股板块轮动与宏观入门：GICS 11个板块、经济周期时钟、VIX恐慌指数、Sahm衰退法则、美联储FOMC与CPI——读懂宏观大局才能顺势而为。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch06-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/06-sectors-macro.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/06-sectors-macro.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch06-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress"></div>
 
 <header class="site-nav">
@@ -42,6 +52,7 @@
 
 <div class="chapter-layout">
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -57,9 +68,9 @@
     </ul>
   </aside>
 
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
     <div class="chapter-hero">
-      <img src="../assets/images/ch06-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch06-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 06 · Sector Rotation &amp; Macro</span>
@@ -155,7 +166,7 @@
 
       <!-- ── Section 3 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch06-inline-1.png" alt="经济周期四阶段与板块强弱" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch06-inline-1.png" alt="经济周期四阶段与板块强弱" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>经济周期四阶段与板块强弱</figcaption>
       </figure>
 
@@ -183,21 +194,21 @@
       <p>历史上VIX最极端的时刻：</p>
       <ul class="key-points">
         <li><strong>2008年10月</strong>：金融危机最恐慌时，VIX冲到 <span class="data-num">80.86</span>——股市在过去两周已经跌了20%，而大多数人以为这只是开始（实际上那是恐慌的顶峰）。</li>
-        <li><strong>2020年3月16日</strong>：新冠疫情引发的恐慌，VIX达到 <span class="data-num">82.69</span>，创历史新高。两周后的4月，标普500开始历史上最快的反弹。</li>
+        <li><strong>2020年3月16日</strong>：新冠疫情引发的恐慌，VIX达到 <span class="data-num">82.69</span>，创历史新高。一周后的3月23日，标普500见底，随后开始历史上最快的反弹。</li>
         <li><strong>平常时期</strong>：VIX的长期历史均值约为 <span class="data-num">19.5</span>，但在2017年超低波动率时期，VIX甚至跌破了 <span class="data-num">10</span>。</li>
       </ul>
 
       <div class="data-card">
         <div class="data-card-label">巴菲特的格言与VIX</div>
         <div class="data-card-value">别人贪婪时我恐惧，别人恐惧时我贪婪</div>
-        <div class="data-card-sub">VIX高企（&gt;40）时往往对应着别人极度恐惧的时刻。2008年10月，巴菲特在纽约时报发文《Buy American. I Am.》；2020年3月VIX创历史高点后两个月，标普500开始一路走高到2022年初。但要注意：抄底需要强大的流动性储备和心理素质，不是每个人都适合。</div>
+        <div class="data-card-sub">VIX高企（&gt;40）时往往对应着别人极度恐惧的时刻。2008年10月，巴菲特在纽约时报发文《Buy American. I Am.》；2020年3月VIX创历史高点后一周，标普500见底并开始一路走高到2022年初。但要注意：抄底需要强大的流动性储备和心理素质，不是每个人都适合。</div>
       </div>
 
-      <p>VIX还可以通过 <strong>VIX ETF/ETP</strong> 间接参与，如 UVXY（2倍做多VIX）、SVXY（做空VIX）。但这些产品因为期货展期损耗（Contango Roll），长期持有几乎必然亏损，只适合极短线交易或专业投机者使用。</p>
+      <p>VIX还可以通过 <strong>VIX ETF/ETP</strong> 间接参与，如 UVXY（1.5 倍做多 VIX 短期期货）、SVXY（0.5 倍做空 VIX 短期期货）。但这些产品因为期货展期损耗（Contango Roll），长期持有几乎必然亏损，只适合极短线交易或专业投机者使用。</p>
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch06-inline-2.png" alt="VIX 恐慌指数：平静与恐慌的对比" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch06-inline-2.png" alt="VIX 恐慌指数：平静与恐慌的对比" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>VIX 恐慌指数：平静与恐慌的对比</figcaption>
       </figure>
 
@@ -211,7 +222,7 @@
         <div class="data-card-sub">就触发了衰退信号。例如：过去12个月最低失业率为3.4%，如果最近3个月平均失业率升至3.9%（3.4 + 0.5），就触发Sahm法则，预警衰退已经开始。</div>
       </div>
 
-      <p>这个法则从未在1970年以来的每次美国衰退中失效。它的优势在于：它用的是实时可得的月度失业率数据，而GDP数据通常要等到衰退结束后几个月才被官方确认。</p>
+      <p>1970 年以来的每一次美国衰退，这个法则都发出了信号，而且在 2024 年之前几乎没有误报。它的优势在于：它用的是实时可得的月度失业率数据，而GDP数据通常要等到衰退结束后几个月才被官方确认。</p>
 
       <p>2024年8月，Sahm法则短暂触发（失业率从3.4%的低点上升到了4.3%），引发了市场短暂恐慌，美股单日大跌超3%。但随后数据好转，那次预警成为了「假触发」。克劳迪娅·萨姆本人也在那时公开表示：新冠后大量移民涌入推高劳动力供给，可能使这次的失业率上升与历史衰退时的情况不同。这也说明，任何指标都不是放之四海而皆准的，要结合背景判断。</p>
 
@@ -229,7 +240,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch06-inline-3.png" alt="Sahm 法则：失业率触发衰退信号" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch06-inline-3.png" alt="Sahm 法则：失业率触发衰退信号" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>Sahm 法则：失业率触发衰退信号</figcaption>
       </figure>
 
@@ -246,7 +257,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-label">CPI · 每月中旬</div>
-          <div class="stat-value" style="font-size:var(--ts-sm);font-family:var(--font-sans);color:var(--ink-secondary);line-height:1.5;">消费者物价指数（CPI）衡量一篮子商品的价格变化，是最直观的通胀指标。高通胀 → 美联储可能加息 → 股市可能下跌（尤其是高估值成长股）。2022年6月CPI公布同比<span class="data-down">+9.1%</span>，标普500当天跌超2%。</div>
+          <div class="stat-value" style="font-size:var(--ts-sm);font-family:var(--font-sans);color:var(--ink-secondary);line-height:1.5;">消费者物价指数（CPI）衡量一篮子商品的价格变化，是最直观的通胀指标。高通胀 → 美联储可能加息 → 股市可能下跌（尤其是高估值成长股）。2022年6月10日公布的5月CPI同比<span class="data-down">+8.6%</span>、超出预期，标普500当天跌约2.9%。</div>
         </div>
         <div class="stat-item">
           <div class="stat-label">非农就业 · 每月第一个周五</div>
@@ -285,7 +296,7 @@
           <li>美股按GICS分为11个板块，科技板块权重最大（约35%，2026年）。理解板块才能看懂资金流向。</li>
           <li>经济周期决定板块轮动方向：复苏→金融/可选消费；扩张→科技/工业；过热→能源/材料；衰退→必需消费/公用事业/医疗。</li>
           <li>VIX是「恐慌温度计」：低于15代表平静，超过30代表恐慌。历史上VIX极端高点往往对应着好的买入机会——但需要强大心理和充足流动性。</li>
-          <li>Sahm法则：3个月平均失业率比12个月最低点高出0.5%，即触发衰退预警。自1970年代以来准确率100%。</li>
+          <li>Sahm法则：3个月平均失业率比12个月最低点高出0.5%，即触发衰退预警。1970年代以来的每次衰退它都发出了信号，但2024年出现过一次假触发。</li>
           <li>最重要的宏观数据：FOMC利率决议（每年8次）、CPI（每月中旬）、非农就业（每月第一个周五8:30 ET）、PCE（每月月末）。</li>
           <li>宏观分析不是要精确预测市场，而是要理解市场情绪和资金流向的背后逻辑，避免在错误的时间逆势而为。</li>
         </ul>
@@ -387,6 +398,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -396,5 +408,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/sector-rotation.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

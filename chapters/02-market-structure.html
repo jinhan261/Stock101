@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股第二章：股票指数是什么、S&P 500 / Nasdaq / 道琼斯 / Russell 2000 详解、NYSE vs Nasdaq 交易所、做市商机制、交易时段与 ETF 入门。">
   <meta name="base-url" content="../">
-  <title>第 02 章：指数与市场结构 · 读懂美股</title>  <meta property="og:title" content="第 02 章：指数与市场结构 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch02-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 02 章：指数与市场结构 · 读懂美股</title>  <meta property="og:title" content="第 02 章：指数与市场结构 · 读懂美股">  <meta property="og:description" content="美股第二章：股票指数是什么、S&P 500 / Nasdaq / 道琼斯 / Russell 2000 详解、NYSE vs Nasdaq 交易所、做市商机制、交易时段与 ETF 入门。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch02-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/02-market-structure.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/02-market-structure.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch02-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <div class="reading-progress"></div>
 
@@ -52,6 +62,7 @@
 
   <!-- Sidebar -->
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -68,11 +79,11 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
 
     <!-- Hero -->
     <div class="chapter-hero">
-      <img src="../assets/images/ch02-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch02-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 02 · Market Structure &amp; Indices</span>
@@ -153,7 +164,7 @@
           <tr><td>成立年份</td><td>1792 年</td><td>1971 年</td></tr>
           <tr><td>交易方式</td><td>有实体交易大厅（华尔街 11 号），指定做市商负责维护秩序</td><td>纯电子化撮合，无实体大厅，多个做市商竞争</td></tr>
           <tr><td>上市标准</td><td>更严格：盈利要求高、最低市值 $4 亿、股东人数要求高</td><td>相对宽松，允许未盈利公司上市，吸引成长型科技公司</td></tr>
-          <tr><td>典型上市公司</td><td>JP Morgan、可口可乐、伯克希尔、沃尔玛</td><td>苹果、微软、亚马逊、特斯拉、英伟达</td></tr>
+          <tr><td>典型上市公司</td><td>JP Morgan、可口可乐、伯克希尔、埃克森美孚</td><td>苹果、微软、亚马逊、特斯拉、英伟达</td></tr>
           <tr><td>交易量</td><td>按市值排全球第一</td><td>按交易股数排全球第一</td></tr>
         </tbody>
       </table>
@@ -173,20 +184,20 @@
       <div class="data-card">
         <div class="data-card-label">做市商的收益来源</div>
         <div class="data-card-value">买卖价差（Bid-Ask Spread）</div>
-        <div class="data-card-sub">以苹果（AAPL）为例：Bid $298.98，Ask $299.00，价差 $0.02。做市商每促成一笔买卖交易，赚取这 $0.02。对于日均交易量数亿股的 AAPL，这是一笔可观的收入。</div>
+        <div class="data-card-sub">以苹果（AAPL）为例：Bid $298.98，Ask $299.00，价差 $0.02。做市商每促成一笔买卖交易，赚取这 $0.02。对于日均成交数千万股的 AAPL，积少成多，这是一笔可观的收入。</div>
       </div>
 
       <p>正因为有做市商的存在，你才可以在开盘后几秒内买到任何一只大盘股，而不需要等待另一个散户刚好挂出卖单。这就是市场<strong data-term="流动性">流动性</strong>（Liquidity）的来源。流动性越好的股票（成交量大、价差小），买卖越方便，冲击成本越低。</p>
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch02-inline-1.png" alt="做市商撮合机制示意" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch02-inline-1.png" alt="做市商撮合机制示意" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>做市商撮合机制示意</figcaption>
       </figure>
 
       <h2 id="s4">交易时段：盘前、正常交易和盘后</h2>
 
-      <p>美股的交易时间按<strong>美国东部时间（ET）</strong>计算，分为三个时段。对于中国投资者，最重要的是换算成北京时间（夏令时 -12 小时，冬令时 -13 小时）：</p>
+      <p>美股的交易时间按<strong>美国东部时间（ET）</strong>计算，分为三个时段。对于中国投资者，最重要的是换算成北京时间（夏令时 +12 小时，冬令时 +13 小时）：</p>
 
       <table class="glossary-table" style="margin: var(--sp-8) 0;">
         <thead>
@@ -208,7 +219,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch02-inline-2.png" alt="三段交易时段：盘前、正常、盘后" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch02-inline-2.png" alt="三段交易时段：盘前、正常、盘后" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>三段交易时段：盘前、正常、盘后</figcaption>
       </figure>
 
@@ -216,13 +227,13 @@
 
       <p>学完指数之后，你可能会想：「我认可 S&P 500 长期向上，那我能直接买 S&P 500 吗？」答案是：可以，通过 <strong>ETF（交易所交易基金）</strong>。</p>
 
-      <p>ETF 的工作原理很简单：基金公司买入 S&P 500 里所有 500 家公司的股票，然后把这个「一篮子股票」打包成一份新的证券，在交易所上市，让你像买普通股票一样买卖。你买一股 SPY（S&P 500 最大的 ETF），实际上就相当于按比例持有了苹果、微软、亚马逊等 500 家公司。</p>
+      <p>ETF 的工作原理很简单：基金公司买入 S&P 500 里所有 500 家公司的股票，然后把这个「一篮子股票」打包成一份新的证券，在交易所上市，让你像买普通股票一样买卖。你买一股 SPY（历史最悠久、成交最活跃的 S&P 500 ETF），实际上就相当于按比例持有了苹果、微软、亚马逊等 500 家公司。</p>
 
       <div class="stat-grid">
         <div class="stat-item">
           <div class="stat-label">SPY · SPDR S&amp;P 500 ETF</div>
           <div class="stat-value">追踪 S&amp;P 500</div>
-          <div style="font-size: var(--ts-sm); font-family: var(--font-sans); color: var(--ink-secondary); margin-top: var(--sp-2); line-height: 1.6;">全球规模最大的 ETF，管理资产超 $5500 亿。费率极低（0.09%/年）。流动性极好，日均成交量数十亿美元，价差极小。是追踪大盘的首选工具。</div>
+          <div style="font-size: var(--ts-sm); font-family: var(--font-sans); color: var(--ink-secondary); margin-top: var(--sp-2); line-height: 1.6;">历史最悠久、成交最活跃的 S&P 500 ETF（规模已被费率更低的 VOO、IVV 超过），管理资产超 $7000 亿。费率极低（约 0.09%/年）。流动性极好，日均成交额达数百亿美元，价差极小。是追踪大盘的首选工具。</div>
         </div>
         <div class="stat-item">
           <div class="stat-label">QQQ · Invesco Nasdaq-100 ETF</div>
@@ -382,6 +393,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -390,5 +402,6 @@
 <script src="../assets/js/quiz.js"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

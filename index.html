@@ -10,23 +10,26 @@
   <meta property="og:title" content="读懂美股完全中文指南">
   <meta property="og:description" content="从「股票是什么」到「我能不能卖个铁鹰」——10章通俗美股教程，含8个互动工具。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/ch01-hero.png">
+  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch01-hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Favicon -->
+  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch01-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
 
   <!-- Theme init (prevent FOUC) -->
-  <script>
-    (function(){
-      var t = localStorage.getItem('usstock-theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : '');
-    })();
-  </script>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
 
   <link rel="stylesheet" href="assets/css/reset.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -343,8 +346,10 @@
       .learning-path::before { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
   <!-- ── Nav ── -->
   <header class="site-nav">
@@ -380,7 +385,7 @@
   </header>
 
   <!-- ── Hero ── -->
-  <section class="site-hero">
+  <section class="site-hero" id="main">
     <div class="hero-bg">
       <div class="hero-blob blob-1"></div>
       <div class="hero-blob blob-2"></div>
@@ -389,6 +394,7 @@
     </div>
 
     <div class="hero-content">
+      <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
       <p class="hero-super hero-animate-1">Chapter Series · 美股全攻略</p>
       <h1 class="hero-main-title hero-animate-2">
         <span class="title-en">The Complete Chinese Guide to US Stock Market</span>
@@ -797,11 +803,13 @@
       <li><a href="about.html">关于</a></li>
       <li><a href="glossary.html">术语表</a></li>
       <li><a href="chapters/01-getting-started.html">开始学习</a></li>
+      <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
     </ul>
   </footer>
 
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/nav.js"></script>
   <script src="assets/js/progress.js"></script>
+<script src="assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

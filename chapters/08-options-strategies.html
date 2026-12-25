@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="期权策略实战：备兑买权、现金担保卖权、牛市价差、铁鹰、跨式——从卖方思维出发，用真实数字讲透六大核心策略。">
   <meta name="base-url" content="../">
-  <title>第 08 章：期权策略实战 · 读懂美股</title>  <meta property="og:title" content="第 08 章：期权策略实战 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch08-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 08 章：期权策略实战 · 读懂美股</title>  <meta property="og:title" content="第 08 章：期权策略实战 · 读懂美股">  <meta property="og:description" content="期权策略实战：备兑买权、现金担保卖权、牛市价差、铁鹰、跨式——从卖方思维出发，用真实数字讲透六大核心策略。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch08-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/08-options-strategies.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/08-options-strategies.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch08-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <div class="reading-progress"></div>
 
@@ -52,6 +62,7 @@
 
   <!-- Sidebar -->
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -68,11 +79,11 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
 
     <!-- Hero -->
     <div class="chapter-hero">
-      <img src="../assets/images/ch08-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch08-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 08 · Options Strategies</span>
@@ -99,8 +110,8 @@
 
       <div class="data-card">
         <div class="data-card-label">期权市场统计</div>
-        <div class="data-card-value">约 70–80% 的期权到期时一文不值</div>
-        <div class="data-card-sub">芝加哥期权交易所（CBOE）历史数据显示，大多数持有至到期的期权合约最终作废。这意味着卖方在大多数交易中都能保留权利金。</div>
+        <div class="data-card-value">持有到期的期权中，约 70–80% 到期时一文不值</div>
+        <div class="data-card-sub">芝加哥期权交易所（CBOE）历史数据显示，大多数持有至到期的期权合约最终作废。这意味着卖方在大多数交易中都能保留权利金。但过半合约在到期前已被平仓，到期作废的只占全部期权的约三成。</div>
       </div>
 
       <p>当然，卖期权不是没有风险——一旦行情剧烈反转，亏损可能很大（裸卖Call理论上亏损无限）。所以专业卖方策略的核心是：<strong>用其他腿来限制风险</strong>。这就是本章要讲的"组合策略"。</p>
@@ -114,7 +125,7 @@
 
       <!-- ── Section 2 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch08-inline-4.png" alt="卖期权 = 充当保险公司" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch08-inline-4.png" alt="卖期权 = 充当保险公司" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>卖期权 = 充当保险公司</figcaption>
       </figure>
 
@@ -194,7 +205,7 @@
 
       <!-- ── Section 3 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch08-inline-1.png" alt="备兑买权损益图" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch08-inline-1.png" alt="备兑买权损益图" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>备兑买权损益图</figcaption>
       </figure>
 
@@ -296,12 +307,12 @@
 
       <div class="callout callout-tip">
         <span class="callout-icon">💡</span>
-        <div class="callout-body"><strong>价差策略的核心价值：</strong>把"方向押注"从无限风险变成有限风险。即使判断完全错误，你知道最多亏多少。这让仓位管理变得简单而清晰。</div>
+        <div class="callout-body"><strong>价差策略的核心价值：</strong>用更低的成本做"方向押注"，并且事先把最大亏损和最大盈利都锁定。即使判断完全错误，你知道最多亏多少。这让仓位管理变得简单而清晰。</div>
       </div>
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch08-inline-2.png" alt="牛市价差 vs 熊市价差" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch08-inline-2.png" alt="牛市价差 vs 熊市价差" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>牛市价差 vs 熊市价差</figcaption>
       </figure>
 
@@ -326,9 +337,9 @@
           <tr><th>操作</th><th>执行价</th><th>权利金</th></tr>
         </thead>
         <tbody>
-          <tr><td>卖出 OTM Call</td><td>$315</td><td><span class="data-up">+$1.50</span></td></tr>
+          <tr><td>卖出 OTM Call</td><td>$315</td><td><span class="data-up">+$2.00</span></td></tr>
           <tr><td>买入 OTM Call（保护）</td><td>$320</td><td><span class="data-down">−$0.70</span></td></tr>
-          <tr><td>卖出 OTM Put</td><td>$285</td><td><span class="data-up">+$1.50</span></td></tr>
+          <tr><td>卖出 OTM Put</td><td>$285</td><td><span class="data-up">+$2.00</span></td></tr>
           <tr><td>买入 OTM Put（保护）</td><td>$280</td><td><span class="data-down">−$0.80</span></td></tr>
           <tr><td colspan="2"><strong>净收取权利金</strong></td><td><span class="data-up"><strong>$2.50/股 = $250</strong></span></td></tr>
         </tbody>
@@ -360,19 +371,19 @@
       <p>铁鹰策略在<strong>隐含波动率（IV）高</strong>的时候最有价值。高 IV 意味着期权权利金被高估，你能收到更多的"保险费"。典型的入场时机：</p>
 
       <ul class="key-points">
-        <li><strong>财报公布后：</strong>财报前 IV 飙升，公布后 IV 暴跌（"IV Crush"），此时卖出价差可以快速盈利</li>
+        <li><strong>非财报的事件性恐慌之后：</strong>个股因消息面短暂恐慌、IV 被推到历史高位（IV Rank > 50），而你判断股价将回归区间时，卖出价差可以同时赚取时间价值和 IV 回落</li>
         <li><strong>VIX 高位：</strong>大盘恐慌指数 VIX 超过 25–30 时，各股 IV 普遍偏高</li>
         <li><strong>股票在明显支撑位和阻力位之间：</strong>技术面支撑你对区间震荡的判断</li>
       </ul>
 
       <div class="callout callout-warning">
         <span class="callout-icon">⚠️</span>
-        <div class="callout-body"><strong>铁鹰的最大风险：</strong>单边大幅突破。如果 AAPL 突然暴跌到 $265 或暴涨到 $340，你会触及最大亏损。这就是为什么铁鹰适合在没有重大催化剂（如未来没有未公布财报）时构建，并严格设置平仓止损点（例如：亏损达到最大利润的 2× 时平仓离场）。</div>
+        <div class="callout-body"><strong>铁鹰的最大风险：</strong>单边大幅突破。如果 AAPL 突然暴跌到 $265 或暴涨到 $340，你会触及最大亏损。这就是为什么铁鹰适合在没有重大催化剂（如未来没有未公布财报）时构建，并严格设置平仓止损点（例如：浮亏达到已收权利金的一半、即本例约 $125 时平仓离场）。</div>
       </div>
 
       <!-- ── Section 6 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch08-inline-3.png" alt="铁鹰策略：四翼锁定盈亏区间" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch08-inline-3.png" alt="铁鹰策略：四翼锁定盈亏区间" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>铁鹰策略：四翼锁定盈亏区间</figcaption>
       </figure>
 
@@ -479,7 +490,7 @@
       <div class="section-key-points">
         <div class="key-points-header">本章要点</div>
         <ul class="key-points">
-          <li>卖方思维 = 保险公司思维：收取权利金，押注期权到期作废（统计上约 70–80% 的期权确实作废）。</li>
+          <li>卖方思维 = 保险公司思维：收取权利金，押注期权到期作废（常被引用的 CBOE 统计：约 30–35% 的期权到期作废，过半在到期前被平仓，真正被行权的只有约一成）。</li>
           <li><strong>备兑买权（Covered Call）：</strong>持有股票 + 卖出 OTM Call，收取权利金，上方利润封顶，用于长期持股增收。</li>
           <li><strong>现金担保卖权（CSP）：</strong>卖出 OTM Put，"领薪水等低价买股"，被行权时以理想价格接货。</li>
           <li><strong>牛市看涨价差：</strong>买低执行价 Call + 卖高执行价 Call，降低成本，限定最大亏损。</li>
@@ -593,6 +604,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -602,5 +614,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/payoff-builder.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

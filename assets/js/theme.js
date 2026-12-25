@@ -5,8 +5,20 @@
   const STORAGE_KEY = 'usstock-theme';
   const DEFAULT_THEME = 'dark';
 
+  // Shared preference across the HJ Library ('light' | 'dark'), then this
+  // site's own key, then the system setting.
+  const SHARED_KEY = 'hj-theme';
+
   function getTheme() {
-    try { return localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME; } catch { return DEFAULT_THEME; }
+    let t = null;
+    try {
+      const shared = localStorage.getItem(SHARED_KEY);
+      t = shared ? (shared === 'light' ? 'paper' : 'dark') : localStorage.getItem(STORAGE_KEY);
+    } catch { /* private mode */ }
+    if (t) return t === 'paper' ? 'paper' : 'dark';
+    try {
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'paper' : DEFAULT_THEME;
+    } catch { return DEFAULT_THEME; }
   }
 
   function swapHeroImages(theme) {
@@ -24,10 +36,15 @@
     });
   }
 
-  function applyTheme(theme) {
+  function applyTheme(theme, persist) {
     document.documentElement.setAttribute('data-theme', theme === 'paper' ? 'paper' : '');
     document.body.setAttribute('data-theme', theme === 'paper' ? 'paper' : '');
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* private mode */ }
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+        localStorage.setItem(SHARED_KEY, theme === 'paper' ? 'light' : 'dark');
+      } catch { /* private mode */ }
+    }
     swapHeroImages(theme);
 
     // Update toggle icon
@@ -62,7 +79,7 @@
     document.querySelectorAll('.theme-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
         const current = getTheme();
-        applyTheme(current === 'paper' ? 'dark' : 'paper');
+        applyTheme(current === 'paper' ? 'dark' : 'paper', true);
       });
     });
   });

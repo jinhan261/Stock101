@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股入门第一章：股票是什么、美股vs A股、如何开户、读懂报价、下单类型——用最通俗的语言讲清楚。">
   <meta name="base-url" content="../">
-  <title>第 01 章：开户与市场入门 · 读懂美股</title>  <meta property="og:title" content="第 01 章：开户与市场入门 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch01-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 01 章：开户与市场入门 · 读懂美股</title>  <meta property="og:title" content="第 01 章：开户与市场入门 · 读懂美股">  <meta property="og:description" content="美股入门第一章：股票是什么、美股vs A股、如何开户、读懂报价、下单类型——用最通俗的语言讲清楚。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch01-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/01-getting-started.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/01-getting-started.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch01-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 
 <div class="reading-progress"></div>
 
@@ -52,6 +62,7 @@
 
   <!-- Sidebar -->
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html" class="active"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -68,11 +79,11 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
 
     <!-- Hero -->
     <div class="chapter-hero">
-      <img src="../assets/images/ch01-hero.png" alt="" loading="eager" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch01-hero.png" alt="" loading="eager" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
       <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 01 · Getting Started</span>
@@ -93,7 +104,7 @@
 
       <p>上市公司做的事情一样——只不过它把公司切成了几亿份小切片，放到交易所里让所有人来买卖。每一份切片就是一股（Share）。</p>
 
-      <p>你持有苹果公司（AAPL）100 股，意味着你拥有苹果公司约 <span class="data-num">0.0000015%</span> 的所有权。虽然小得可怜，但性质上跟巴菲特持有苹果是一样的——你们都是股东（Shareholder），都有权按比例分享公司的利润（分红），也都会随着公司价值起伏而盈亏。</p>
+      <p>你持有苹果公司（AAPL）100 股，意味着你拥有苹果公司约 <span class="data-num">0.0000007%</span> 的所有权（苹果总股本约 150 亿股）。虽然小得可怜，但性质上跟巴菲特持有苹果是一样的——你们都是股东（Shareholder），都有权按比例分享公司的利润（分红），也都会随着公司价值起伏而盈亏。</p>
 
       <div class="data-card">
         <div class="data-card-label">关键概念</div>
@@ -110,7 +121,7 @@
 
       <!-- ── Section 2 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch01-inline-1.png" alt="公司所有权被切成等份——这就是股票" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch01-inline-1.png" alt="公司所有权被切成等份——这就是股票" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>公司所有权被切成等份——这就是股票</figcaption>
       </figure>
 
@@ -135,7 +146,7 @@
       <p>对中国投资者来说，最大的实际影响有两个：</p>
 
       <ul class="key-points">
-        <li><strong>时差问题：</strong>美国东部时间 9:30，中国是晚上 10:30（夏令时）或 11:30（冬令时）。很多人会等收盘后在睡前盯盘——这很正常，设好提醒，不用每分钟看。</li>
+        <li><strong>时差问题：</strong>美国东部时间 9:30，北京时间是晚上 21:30（夏令时）或 22:30（冬令时）。很多人会在开盘后、睡前盯一会儿盘——这很正常，设好提醒，不用每分钟看。</li>
         <li><strong>税务问题：</strong>美股资本利得（卖股票盈利）在美国不对非美国居民征税，但在中国你可能需要申报个人所得税，具体咨询专业税务人士。</li>
       </ul>
 
@@ -147,7 +158,7 @@
       <!-- ── Section 3 ── -->
       <h2 id="s3">开户：选哪家券商？</h2>
 
-      <p>开户是美股投资的第一道门槛。好消息是：大多数中国大陆居民都可以合法开立美股账户，选择也比 5 年前多得多。</p>
+      <p>开户是美股投资的第一道门槛。需要先说明：2022 年底中国证监会认定富途、老虎等在境内的跨境展业不合规，此后这些券商已停止为中国大陆境内投资者新开户。目前内地居民的可选渠道比几年前更少，能否开户通常取决于是否具备境外居住或工作证明等条件，开户前请以各券商最新政策和监管规定为准。</p>
 
       <p>目前主流的选择：</p>
 
@@ -231,7 +242,7 @@
 
       <!-- ── Section 6 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch01-inline-2.png" alt="订单簿：买卖双方的报价阶梯" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch01-inline-2.png" alt="订单簿：买卖双方的报价阶梯" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>订单簿：买卖双方的报价阶梯</figcaption>
       </figure>
 
@@ -311,7 +322,7 @@
         <ul class="key-points">
           <li>买股票 = 成为公司的小股东，不是借钱给公司。持股比例决定你能分多少利润。</li>
           <li>美股和 A 股最关键的不同：美股没有涨跌幅限制、T+0 制度、退市执行更严格。</li>
-          <li>中国大陆居民可以合法开立美股账户，常见平台有 IBKR、Webull、Moomoo 等。</li>
+          <li>常见平台有 IBKR、Webull、Moomoo 等；中国大陆境内居民新开户已受限制，开户前请以各券商最新政策和监管规定为准。</li>
           <li>读懂报价：Bid（买价）= 别人愿意买的最高价，Ask（卖价）= 卖家要的最低价；你买入时以 Ask 成交。</li>
           <li>日常交易推荐用<strong>限价单</strong>，避免开盘前 15 分钟使用市价单。</li>
           <li>复利是财富增长最强大的力量：S&P 500 年化约 10%，20 年 1 万变 6.7 万；如果每月再追加 500 元，终值超过 <span class="data-num">$44万</span>。</li>
@@ -421,6 +432,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -430,5 +442,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/compound-calc.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

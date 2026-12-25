@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股技术分析入门：K线蜡烛图起源、OHLC解读、经典形态、均线系统、MACD与成交量——从日本米市到华尔街的图表语言。">
   <meta name="base-url" content="../">
-  <title>第 05 章：K线与技术分析 · 读懂美股</title>  <meta property="og:title" content="第 05 章：K线与技术分析 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch05-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 05 章：K线与技术分析 · 读懂美股</title>  <meta property="og:title" content="第 05 章：K线与技术分析 · 读懂美股">  <meta property="og:description" content="美股技术分析入门：K线蜡烛图起源、OHLC解读、经典形态、均线系统、MACD与成交量——从日本米市到华尔街的图表语言。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch05-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/05-technical.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/05-technical.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch05-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress"></div>
 
 <header class="site-nav">
@@ -42,6 +52,7 @@
 
 <div class="chapter-layout">
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -57,9 +68,9 @@
     </ul>
   </aside>
 
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
     <div class="chapter-hero">
-      <img src="../assets/images/ch05-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch05-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 05 · Technical Analysis</span>
@@ -69,7 +80,7 @@
     </div>
 
     <article class="prose">
-      <p class="lead">17世纪日本大阪，一个叫<strong>本间宗久</strong>的米商，用一套独创的图表方法追踪米价情绪，20年间积累了相当于今天10亿美元的财富。这套方法后来漂洋过海，成了全世界技术分析师共同的语言——<span data-term="K线">蜡烛图</span>。</p>
+      <p class="lead no-dropcap">18世纪日本大阪，一个叫<strong>本间宗久</strong>的米商，用一套独创的图表方法追踪米价情绪，20年间积累了相当于今天10亿美元的财富。这套方法后来漂洋过海，成了全世界技术分析师共同的语言——<span data-term="K线">蜡烛图</span>。</p>
 
       <!-- ── Section 1 ── -->
       <h2 id="s1">K 线（蜡烛图）从哪里来——日本人发明的米价图</h2>
@@ -78,7 +89,7 @@
 
       <p>本间宗久的创见是：<em>价格不光是数字，更是人心的映射。</em>他记录每一个交易周期内的四个关键价格节点，并用一种形似蜡烛的图形来呈现它们之间的关系——这就是蜡烛图（Candlestick Chart）的起源。</p>
 
-      <p>大约两百年后，美国技术分析师史蒂夫·尼森（Steve Nison）在1980年代把这套方法引入西方市场，出版了《日本蜡烛图技术》。从此，K线从东京的米市走进了华尔街的交易终端。</p>
+      <p>大约两百年后，美国技术分析师史蒂夫·尼森（Steve Nison）在1980年代把这套方法引入西方市场，出版了《日本蜡烛图技术》。从此，K线从大阪的米市走进了华尔街的交易终端。</p>
 
       <div class="data-card">
         <div class="data-card-label">为什么叫「K线」</div>
@@ -191,7 +202,7 @@
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch05-inline-1.png" alt="三种经典 K 线形态：锤子、射击之星、十字星" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch05-inline-1.png" alt="三种经典 K 线形态：锤子、射击之星、十字星" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>三种经典 K 线形态：锤子、射击之星、十字星</figcaption>
       </figure>
 
@@ -237,7 +248,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch05-inline-2.png" alt="均线金叉与死叉" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch05-inline-2.png" alt="均线金叉与死叉" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>均线金叉与死叉</figcaption>
       </figure>
 
@@ -287,7 +298,7 @@
 
       <!-- ── Section 6 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch05-inline-3.png" alt="MACD 直方图与信号线" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch05-inline-3.png" alt="MACD 直方图与信号线" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>MACD 直方图与信号线</figcaption>
       </figure>
 
@@ -331,7 +342,7 @@
       <div class="section-key-points">
         <div class="key-points-header">本章要点</div>
         <ul class="key-points">
-          <li>K线起源于17世纪日本米市，每根蜡烛记录开（O）、高（H）、低（L）、收（C）四个价格，实体代表净方向，影线代表极端试探。</li>
+          <li>K线起源于18世纪日本米市，每根蜡烛记录开（O）、高（H）、低（L）、收（C）四个价格，实体代表净方向，影线代表极端试探。</li>
           <li>经典形态需看「位置」：锤子线在下跌末端是看涨信号；同样的形态出现在上涨中途意义截然不同。任何形态都需要等待下一根K线确认。</li>
           <li>均线的核心价值：MA200是长期牛熊分界；金叉（短线穿越长线向上）看涨，死叉相反；均线是滞后指标，震荡市中容易失效。</li>
           <li>MACD = EMA(12) − EMA(26)，信号线 = EMA(9)。最有价值的用法是「背离」：价格创新高但MACD未创新高（顶背离），或价格创新低但MACD未创新低（底背离）。</li>
@@ -358,7 +369,7 @@
         </tbody>
       </table>
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch05-inline-4.png" alt="量价齐升 vs 量价背离" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch05-inline-4.png" alt="量价齐升 vs 量价背离" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>量价齐升 vs 量价背离</figcaption>
       </figure>
 
@@ -453,6 +464,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -462,5 +474,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/kline-gallery.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>

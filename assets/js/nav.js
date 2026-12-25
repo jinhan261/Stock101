@@ -53,6 +53,10 @@
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top, behavior: 'smooth' });
+      // Keep the URL shareable and the Back button meaningful
+      if (location.hash !== '#' + id) {
+        try { history.pushState(null, '', '#' + id); } catch { /* file:// or sandboxed */ }
+      }
     });
   });
 

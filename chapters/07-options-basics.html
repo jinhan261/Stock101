@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="美股期权入门：Call和Put的权利、内在价值与时间价值、Delta/Gamma/Theta/Vega四个希腊字母、隐含波动率IV与波动率崩塌——从零理解期权定价原理。">
   <meta name="base-url" content="../">
-  <title>第 07 章：期权原理与希腊字母 · 读懂美股</title>  <meta property="og:title" content="第 07 章：期权原理与希腊字母 · 读懂美股">  <meta property="og:description" content="美股从入门到期权的完整中文教程，通俗易懂，含8个互动工具。">  <meta property="og:type" content="article">  <meta property="og:image" content="../assets/images/ch07-hero.png">  <meta name="twitter:card" content="summary_large_image">  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <title>第 07 章：期权原理与希腊字母 · 读懂美股</title>  <meta property="og:title" content="第 07 章：期权原理与希腊字母 · 读懂美股">  <meta property="og:description" content="美股期权入门：Call和Put的权利、内在价值与时间价值、Delta/Gamma/Theta/Vega四个希腊字母、隐含波动率IV与波动率崩塌——从零理解期权定价原理。">  <meta property="og:type" content="article">  <meta property="og:image" content="https://jinhan261.github.io/Stock101/assets/images/ch07-hero.png">  <meta name="twitter:card" content="summary_large_image">  <!--hj:meta-->
+  <link rel="canonical" href="https://jinhan261.github.io/Stock101/chapters/07-options-basics.html">
+  <meta property="og:url" content="https://jinhan261.github.io/Stock101/chapters/07-options-basics.html">
+  <meta property="og:site_name" content="HJ Library">
+  <meta name="twitter:image" content="https://jinhan261.github.io/Stock101/assets/images/ch07-hero.png">
+  <meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+  <!--/hj:meta-->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){var t=localStorage.getItem('usstock-theme')||'dark';document.documentElement.setAttribute('data-theme',t==='paper'?'paper':'');})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet"></noscript>
+  <!--hj:theme--><script>(function(){var d=document.documentElement,t;d.classList.add('js');try{var h=localStorage.getItem('hj-theme');t=h?(h==='light'?'paper':'dark'):localStorage.getItem('usstock-theme')}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: light)').matches?'paper':'dark'}catch(e){t='dark'}}d.setAttribute('data-theme',t==='paper'?'paper':'')})();</script><!--/hj:theme-->
   <link rel="stylesheet" href="../assets/css/reset.css">
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/typography.css">
@@ -17,8 +25,10 @@
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/tools.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/hj-patch.css" id="hj-patch">
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 <div class="reading-progress"></div>
 
 <header class="site-nav">
@@ -42,6 +52,7 @@
 
 <div class="chapter-layout">
   <aside class="chapter-sidebar">
+    <a class="hj-home" href="https://jinhan261.github.io/hj-library/">← HJ Library</a>
     <p class="sidebar-nav-label">所有章节</p>
     <ul class="sidebar-chapter-list">
       <li><a href="01-getting-started.html"><span class="sidebar-chapter-num">01</span>开户与市场入门<span class="sidebar-progress-dot"></span></a></li>
@@ -57,9 +68,9 @@
     </ul>
   </aside>
 
-  <main class="chapter-content">
+  <main id="main" class="chapter-content">
     <div class="chapter-hero">
-      <img src="../assets/images/ch07-hero.png" alt="" loading="lazy" class="ken-burns" onerror="this.style.display='none'">
+      <img src="../assets/images/ch07-hero.png" alt="" fetchpriority="high" class="ken-burns" onerror="this.style.display='none'">
     <div class="chapter-hero-placeholder">
         <div class="chapter-hero-overlay">
           <span class="chapter-kicker">Chapter 07 · Options &amp; The Greeks</span>
@@ -125,7 +136,7 @@
           你支付：$5.00 × 100 = <strong>$500</strong>（这是你的最大损失）<br><br>
           情景 A：30天后 AAPL 涨到 $325<br>
           → 你有权以 $300 买入，立即卖出市价 $325，每股利润 $25<br>
-          → 减去权利金 $5.00，净利润 = $20.00/股 × 100 = <strong>$2,000</strong>（投入$500，回报300%！）<br><br>
+          → 减去权利金 $5.00，净利润 = $20.00/股 × 100 = <strong>$2,000</strong>（投入$500，回报400%！）<br><br>
           情景 B：30天后 AAPL 跌到 $280<br>
           → 执行价$300高于市价$280，没有人会愿意以$300买股票<br>
           → 期权作废，损失权利金 = <strong>$500</strong>（仅此而已，不会亏更多）
@@ -199,7 +210,7 @@
 
       <!-- ── Section 4 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch07-inline-1.png" alt="期权价值分解：内在价值 + 时间价值" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch07-inline-1.png" alt="期权价值分解：内在价值 + 时间价值" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>期权价值分解：内在价值 + 时间价值</figcaption>
       </figure>
 
@@ -237,7 +248,7 @@
 
       <!-- ── Section 5 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch07-inline-2.png" alt="Delta：期权的方向感" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch07-inline-2.png" alt="Delta：期权的方向感" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>Delta：期权的方向感</figcaption>
       </figure>
 
@@ -338,7 +349,7 @@
 
       <!-- ── Section 6 ── -->
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch07-inline-4.png" alt="Theta 时间衰减：沙漏在倒计时" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch07-inline-4.png" alt="Theta 时间衰减：沙漏在倒计时" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>Theta 时间衰减：沙漏在倒计时</figcaption>
       </figure>
 
@@ -430,7 +441,7 @@
         </tbody>
       </table>
       <figure class="chapter-figure reveal">
-        <img src="../assets/images/ch07-inline-3.png" alt="隐含波动率微笑曲线" loading="lazy" onerror="this.style.display='none'">
+        <img src="../assets/images/ch07-inline-3.png" alt="隐含波动率微笑曲线" width="1672" height="941" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <figcaption>隐含波动率微笑曲线</figcaption>
       </figure>
 
@@ -525,6 +536,7 @@
   <ul class="footer-links">
     <li><a href="../index.html">首页</a></li>
     <li><a href="../glossary.html">术语表</a></li>
+    <li><a class="hj-home" href="https://jinhan261.github.io/hj-library/">更多长文 · HJ Library</a></li>
   </ul>
 </footer>
 
@@ -534,5 +546,6 @@
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/tooltip.js"></script>
 <script src="../assets/js/tools/greeks-sim.js"></script>
+<script src="../assets/js/hj-patch.js" id="hj-patch-js"></script>
 </body>
 </html>
